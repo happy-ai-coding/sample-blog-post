@@ -1,0 +1,18 @@
+{
+  "/api/auth/change-password/route": "/api/auth/change-password",
+  "/api/posts/[slug]/route": "/api/posts/[slug]",
+  "/_not-found/page": "/_not-found",
+  "/api/posts/route": "/api/posts",
+  "/api/search/route": "/api/search",
+  "/api/users/[id]/route": "/api/users/[id]",
+  "/api/users/route": "/api/users",
+  "/api/auth/[...nextauth]/route": "/api/auth/[...nextauth]",
+  "/auth/signin/page": "/auth/signin",
+  "/blog/[slug]/page": "/blog/[slug]",
+  "/auth/change-password/page": "/auth/change-password",
+  "/write/[slug]/page": "/write/[slug]",
+  "/dashboard/page": "/dashboard",
+  "/page": "/",
+  "/blog/page": "/blog",
+  "/write/page": "/write"
+}

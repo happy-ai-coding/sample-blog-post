@@ -1,0 +1,299 @@
+/* Quill Editor Styles */
+@import 'quill/dist/quill.snow.css';
+
+/* Typography Styles */
+@import '../styles/typography.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 142 76% 36%; /* #07DA65 */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 142 76% 36%; /* #07DA65 */
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 142 76% 36%; /* #07DA65 */
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 142 76% 36%; /* #07DA65 */
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-white text-gray-900 dark:bg-gray-900 dark:text-white;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .prose-custom {
+    @apply prose prose-gray dark:prose-invert max-w-none;
+  }
+  
+  .prose-custom h1 {
+    @apply text-3xl font-bold text-gray-900 dark:text-white mb-6;
+  }
+  
+  .prose-custom h2 {
+    @apply text-2xl font-semibold text-gray-900 dark:text-white mb-4 mt-8;
+  }
+  
+  .prose-custom h3 {
+    @apply text-xl font-semibold text-gray-900 dark:text-white mb-3 mt-6;
+  }
+  
+  .prose-custom p {
+    @apply text-gray-700 dark:text-gray-300 leading-relaxed mb-4;
+  }
+  
+  .prose-custom a {
+    @apply text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 no-underline hover:underline;
+  }
+  
+  .prose-custom code {
+    @apply bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 px-1.5 py-0.5 rounded text-sm;
+  }
+  
+  .prose-custom pre {
+    @apply bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-lg overflow-x-auto;
+  }
+  
+  .prose-custom pre code {
+    @apply bg-transparent p-0;
+  }
+  
+  .prose-custom blockquote {
+    @apply border-l-4 border-primary-500 pl-4 italic text-gray-600 dark:text-gray-400;
+  }
+  
+  .prose-custom ul, .prose-custom ol {
+    @apply text-gray-700 dark:text-gray-300;
+  }
+  
+  .prose-custom li {
+    @apply mb-1;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .slide-down {
+    animation: slideDown 0.3s ease-out;
+  }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Quill Content Display Styles */
+.quill-content h1,
+.quill-content h2,
+.quill-content h3 {
+  font-weight: 600;
+  margin-top: 2em;
+  margin-bottom: 0.75em;
+  line-height: 1.25;
+}
+
+.quill-content h1 {
+  font-size: 2em;
+  color: #111827;
+}
+
+.dark .quill-content h1 {
+  color: #f9fafb;
+}
+
+.quill-content h2 {
+  font-size: 1.5em;
+  color: #111827;
+}
+
+.dark .quill-content h2 {
+  color: #f9fafb;
+}
+
+.quill-content h3 {
+  font-size: 1.25em;
+  color: #111827;
+}
+
+.dark .quill-content h3 {
+  color: #f9fafb;
+}
+
+.quill-content p {
+  margin-bottom: 1.25em;
+  line-height: 1.75;
+  color: #374151;
+}
+
+.dark .quill-content p {
+  color: #d1d5db;
+}
+
+.quill-content blockquote {
+  border-left: 4px solid #07DA65;
+  padding-left: 16px;
+  margin-left: 0;
+  margin-right: 0;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-style: italic;
+  background-color: rgba(7, 218, 101, 0.05);
+  color: #4b5563;
+}
+
+.dark .quill-content blockquote {
+  background-color: rgba(7, 218, 101, 0.1);
+  color: #9ca3af;
+}
+
+.quill-content code {
+  background-color: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.875em;
+  font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+  color: #db2777;
+}
+
+.dark .quill-content code {
+  background-color: #374151;
+  color: #f472b6;
+}
+
+.quill-content pre {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+  margin: 1.5em 0;
+}
+
+.quill-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 2em 0;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.quill-content ul,
+.quill-content ol {
+  padding-left: 1.5em;
+  margin-bottom: 1.25em;
+}
+
+.quill-content li {
+  margin-bottom: 0.5em;
+  color: #374151;
+}
+
+.dark .quill-content li {
+  color: #d1d5db;
+}
+
+.quill-content strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+.dark .quill-content strong {
+  color: #f9fafb;
+}
+
+.quill-content a {
+  color: #07DA65;
+  text-decoration: underline;
+}
+
+.quill-content a:hover {
+  color: #059669;
+}
+
+.dark .quill-content a {
+  color: #34d399;
+}
+
+.dark .quill-content a:hover {
+  color: #10b981;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-600 rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-gray-500;
+}
+
+/* Selection color */
+::selection {
+  @apply bg-primary-500 text-white;
+}
+
+/* Focus styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-900;
+}

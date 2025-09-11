@@ -1,0 +1,227 @@
+/* Typography System */
+
+/* Font Families */
+.font-display {
+  font-family: var(--font-display), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-body), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+/* Headings */
+.typography h1,
+.typography h2,
+.typography h3,
+.typography h4,
+.typography h5,
+.typography h6 {
+  @apply font-display font-semibold text-gray-900 dark:text-white;
+  line-height: 1.25;
+  margin-bottom: 0.75em;
+  margin-top: 1.5em;
+}
+
+.typography h1:first-child,
+.typography h2:first-child,
+.typography h3:first-child,
+.typography h4:first-child,
+.typography h5:first-child,
+.typography h6:first-child {
+  margin-top: 0;
+}
+
+.typography h1 {
+  @apply text-4xl lg:text-5xl;
+  margin-bottom: 1em;
+}
+
+.typography h2 {
+  @apply text-3xl lg:text-4xl;
+}
+
+.typography h3 {
+  @apply text-2xl lg:text-3xl;
+}
+
+.typography h4 {
+  @apply text-xl lg:text-2xl;
+}
+
+.typography h5 {
+  @apply text-lg lg:text-xl;
+}
+
+.typography h6 {
+  @apply text-base lg:text-lg;
+}
+
+/* Paragraphs and text */
+.typography p {
+  @apply font-body text-gray-700 dark:text-gray-300 leading-relaxed mb-4;
+}
+
+.typography strong {
+  @apply font-semibold text-gray-900 dark:text-white;
+}
+
+.typography em {
+  @apply italic;
+}
+
+.typography small {
+  @apply text-sm text-gray-600 dark:text-gray-400;
+}
+
+/* Lists */
+.typography ul,
+.typography ol {
+  @apply font-body text-gray-700 dark:text-gray-300 mb-4 pl-6;
+}
+
+.typography ul {
+  @apply list-disc;
+}
+
+.typography ol {
+  @apply list-decimal;
+}
+
+.typography li {
+  @apply mb-2;
+}
+
+.typography li > ul,
+.typography li > ol {
+  @apply mt-2 mb-2;
+}
+
+/* Links */
+.typography a {
+  @apply text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 no-underline hover:underline transition-colors;
+}
+
+/* Blockquotes */
+.typography blockquote {
+  @apply border-l-4 border-primary-500 pl-4 py-2 my-6 italic bg-primary-50 dark:bg-primary-900/10;
+}
+
+.typography blockquote p {
+  @apply text-gray-600 dark:text-gray-400 mb-0;
+}
+
+/* Code */
+.typography code {
+  @apply font-mono bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 px-1.5 py-0.5 rounded text-sm;
+}
+
+.typography pre {
+  @apply font-mono bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4;
+}
+
+.typography pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+
+/* Tables */
+.typography table {
+  @apply w-full border-collapse border border-gray-200 dark:border-gray-700 mb-4;
+}
+
+.typography th,
+.typography td {
+  @apply border border-gray-200 dark:border-gray-700 px-4 py-2 text-left;
+}
+
+.typography th {
+  @apply bg-gray-50 dark:bg-gray-800 font-semibold text-gray-900 dark:text-white;
+}
+
+.typography td {
+  @apply text-gray-700 dark:text-gray-300;
+}
+
+/* Images */
+.typography img {
+  @apply max-w-full h-auto rounded-lg shadow-sm mb-4;
+}
+
+/* Horizontal rules */
+.typography hr {
+  @apply border-0 border-t border-gray-200 dark:border-gray-700 my-8;
+}
+
+/* Figure */
+.typography figure {
+  @apply mb-4;
+}
+
+.typography figcaption {
+  @apply text-sm text-gray-600 dark:text-gray-400 text-center mt-2 italic;
+}
+
+/* Definition lists */
+.typography dl {
+  @apply mb-4;
+}
+
+.typography dt {
+  @apply font-semibold text-gray-900 dark:text-white mb-1;
+}
+
+.typography dd {
+  @apply text-gray-700 dark:text-gray-300 ml-4 mb-2;
+}
+
+/* Utility classes for different text sizes */
+.text-display-xs { @apply text-2xl lg:text-3xl; }
+.text-display-sm { @apply text-3xl lg:text-4xl; }
+.text-display-md { @apply text-4xl lg:text-5xl; }
+.text-display-lg { @apply text-5xl lg:text-6xl; }
+.text-display-xl { @apply text-6xl lg:text-7xl; }
+
+/* Reading experience optimizations */
+.prose-optimized {
+  @apply max-w-none;
+}
+
+.prose-optimized p,
+.prose-optimized li {
+  @apply leading-7;
+}
+
+.prose-optimized h1,
+.prose-optimized h2,
+.prose-optimized h3,
+.prose-optimized h4,
+.prose-optimized h5,
+.prose-optimized h6 {
+  @apply scroll-mt-24;
+}
+
+/* Dark mode specific adjustments */
+@media (prefers-color-scheme: dark) {
+  .typography {
+    color-scheme: dark;
+  }
+}
+
+/* Print styles */
+@media print {
+  .typography {
+    @apply text-black;
+  }
+  
+  .typography a {
+    @apply text-black no-underline;
+  }
+  
+  .typography a::after {
+    content: " (" attr(href) ")";
+    @apply text-sm text-gray-600;
+  }
+}

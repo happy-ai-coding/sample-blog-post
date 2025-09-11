@@ -1,0 +1,18 @@
+'Log files:
+/Users/decha/Documents/GitHub/sample-blog-post/.npm-cache/_logs/2025-09-11T07_58_31_129Z-debug-0.log
+
+# npm resolution error report
+
+While resolving: sample-blog-post@1.0.0
+Found: react@19.1.1
+node_modules/react
+  react@"^19.1.0" from the root project
+
+Could not resolve dependency:
+peer react@"^16 || ^17 || ^18" from react-quill@2.0.0
+node_modules/react-quill
+  react-quill@"^2.0.0" from the root project
+
+Fix the upstream dependency conflict, or retry
+this command with --force or --legacy-peer-deps
+to accept an incorrect (and potentially broken) dependency resolution.
