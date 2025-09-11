@@ -1,0 +1,60 @@
+# Sample Blog Post - Cursor Rules
+# ตั้งค่า AI Assistant สำหรับโปรเจ็ค Sample Blog Post
+
+## 📚 Complete Documentation
+
+This project follows comprehensive development standards. For detailed information, refer to the specific documentation files:
+
+### Core Documentation
+- **[Project Overview](./cursor-rules/project-overview.md)** - Project structure, tech stack, and setup guide
+- **[Architecture Patterns](./cursor-rules/architecture-patterns.md)** - Design patterns and architectural decisions
+- **[TypeScript Standards](./cursor-rules/typescript-standards.md)** - TypeScript conventions and coding standards
+- **[API Conventions](./cursor-rules/api-conventions.md)** - RESTful API patterns and security requirements
+- **[Database Rules](./cursor-rules/database-rules.md)** - Database naming conventions and safety rules
+- **[Security Guidelines](./cursor-rules/security-guidelines.md)** - OWASP Top 10 compliance and security practices
+- **[Performance Guide](./cursor-rules/performance-guide.md)** - Performance optimization strategies
+- **[Styling Standards](./cursor-rules/styling-standards.md)** - Tailwind CSS conventions and design system
+
+## Quick Reference
+
+### Key Principles
+1. **Security First**: OWASP Top 10 compliance, mandatory input validation, audit logging
+2. **Performance Optimized**: Core Web Vitals targets, image optimization, caching strategies
+3. **Type Safety**: TypeScript strict mode, no `any` types, explicit return types
+4. **Accessibility**: WCAG AA compliance, keyboard navigation, screen reader support
+5. **Maintainable**: Feature-based architecture, consistent naming, comprehensive documentation
+
+### Critical Safety Rules
+🚨 **NEVER use these DANGEROUS database commands:**
+- `npx prisma db push --force-reset`
+- `npx prisma migrate reset`
+- `npx prisma db seed --force`
+
+✅ **SAFE commands only:**
+- `npx prisma migrate dev` (development only)
+- `npx prisma migrate deploy` (production)
+- `npx prisma db push` (without reset flags)
+- `npx prisma generate`
+
+### Mandatory Requirements
+- **API Security**: Authentication, rate limiting, input validation, audit logging
+- **Database Standards**: Audit fields on ALL models, soft deletes, proper indexing
+- **Code Quality**: TypeScript strict mode, error boundaries, performance optimization
+
+### Essential Templates
+See detailed templates and examples in:
+- **[TypeScript Standards](./cursor-rules/typescript-standards.md)** - Component structure, naming conventions
+- **[API Conventions](./cursor-rules/api-conventions.md)** - API route templates, validation patterns
+
+---
+
+## 🎯 Implementation Priority
+
+Every implementation decision should prioritize:
+1. **Security** - Follow OWASP guidelines, validate all inputs, log security events
+2. **Performance** - Optimize for Core Web Vitals, implement caching, use proper image handling  
+3. **User Experience** - Ensure accessibility, responsive design, smooth interactions
+4. **Maintainability** - Follow established patterns, write clear code, maintain documentation
+5. **Type Safety** - Use TypeScript effectively, avoid `any`, define proper interfaces
+
+📚 **For detailed implementation guidelines, always refer to the specific documentation files in the `cursor-rules/` directory.**
