@@ -613,7 +613,196 @@ const PostCard = memo(({ post }: PostCardProps) => {
 
 ## Testing Guidelines
 
-### Type-Safe Testing
+### Test ID Standards
+```typescript
+// Use consistent data-test-id naming convention
+// Pattern: [component-name]__[element-name]--[variant]
+
+// Component with test IDs
+export default function PostCard({ post }: PostCardProps) {
+  return (
+    <article 
+      data-test-id="post-card"
+      className="bg-white rounded-lg shadow-md p-6"
+    >
+      <h2 data-test-id="post-card__title">{post.title}</h2>
+      <p data-test-id="post-card__excerpt">{post.excerpt}</p>
+      
+      <div data-test-id="post-card__actions" className="flex gap-2 mt-4">
+        <button 
+          data-test-id="post-card__like-button"
+          onClick={handleLike}
+        >
+          Like ({post._count.likes})
+        </button>
+        <button 
+          data-test-id="post-card__share-button"
+          onClick={handleShare}
+        >
+          Share
+        </button>
+      </div>
+      
+      {post.status === 'draft' && (
+        <span 
+          data-test-id="post-card__status-badge--draft"
+          className="badge badge-warning"
+        >
+          Draft
+        </span>
+      )}
+    </article>
+  );
+}
+
+// Form components with test IDs
+export default function LoginForm() {
+  return (
+    <form data-test-id="login-form" onSubmit={handleSubmit}>
+      <div data-test-id="login-form__email-field">
+        <input
+          data-test-id="login-form__email-input"
+          type="email"
+          name="email"
+          placeholder="Email"
+        />
+      </div>
+      
+      <div data-test-id="login-form__password-field">
+        <input
+          data-test-id="login-form__password-input"
+          type="password"
+          name="password"
+          placeholder="Password"
+        />
+      </div>
+      
+      <button 
+        data-test-id="login-form__submit-button"
+        type="submit"
+      >
+        Sign In
+      </button>
+      
+      {error && (
+        <div 
+          data-test-id="login-form__error-message"
+          className="text-red-500"
+        >
+          {error}
+        </div>
+      )}
+    </form>
+  );
+}
+
+// List components with indexed test IDs
+export default function PostList({ posts }: PostListProps) {
+  return (
+    <div data-test-id="post-list">
+      {posts.map((post, index) => (
+        <div 
+          key={post.id}
+          data-test-id={`post-list__item-${index}`}
+          data-post-id={post.id}
+        >
+          <PostCard post={post} />
+        </div>
+      ))}
+      
+      {posts.length === 0 && (
+        <div data-test-id="post-list__empty-state">
+          No posts found
+        </div>
+      )}
+    </div>
+  );
+}
+```
+
+### Test ID Helper Utilities
+```typescript
+// utils/testIds.ts - Centralized test ID management
+export const testIds = {
+  // Navigation
+  nav: {
+    main: 'main-navigation',
+    logo: 'main-navigation__logo',
+    menuToggle: 'main-navigation__menu-toggle',
+    userMenu: 'main-navigation__user-menu',
+    loginButton: 'main-navigation__login-button',
+  },
+  
+  // Post components
+  post: {
+    card: 'post-card',
+    title: 'post-card__title',
+    excerpt: 'post-card__excerpt',
+    author: 'post-card__author',
+    publishDate: 'post-card__publish-date',
+    readMore: 'post-card__read-more-button',
+    likeButton: 'post-card__like-button',
+    shareButton: 'post-card__share-button',
+  },
+  
+  // Forms
+  forms: {
+    login: {
+      container: 'login-form',
+      emailInput: 'login-form__email-input',
+      passwordInput: 'login-form__password-input',
+      submitButton: 'login-form__submit-button',
+      errorMessage: 'login-form__error-message',
+    },
+    comment: {
+      container: 'comment-form',
+      textArea: 'comment-form__text-area',
+      submitButton: 'comment-form__submit-button',
+      cancelButton: 'comment-form__cancel-button',
+    },
+  },
+  
+  // Modals and overlays
+  modal: {
+    overlay: 'modal-overlay',
+    container: 'modal-container',
+    closeButton: 'modal__close-button',
+    title: 'modal__title',
+    content: 'modal__content',
+    actions: 'modal__actions',
+  },
+} as const;
+
+// Usage in components
+export default function Navigation() {
+  return (
+    <nav data-test-id={testIds.nav.main}>
+      <Link data-test-id={testIds.nav.logo} href="/">
+        <Logo />
+      </Link>
+      
+      <button 
+        data-test-id={testIds.nav.menuToggle}
+        onClick={toggleMenu}
+      >
+        Menu
+      </button>
+    </nav>
+  );
+}
+
+// Dynamic test ID generator
+export const generateTestId = (base: string, ...parts: (string | number)[]) => {
+  return [base, ...parts.filter(Boolean)].join('__');
+};
+
+// Usage
+<div data-test-id={generateTestId('post-list', 'item', index)}>
+  {/* content */}
+</div>
+```
+
+### Type-Safe Testing with Test IDs
 ```typescript
 // Define test types
 interface MockPost extends Post {
@@ -630,6 +819,35 @@ const createMockPost = (overrides: Partial<Post> = {}): MockPost => ({
   __isMock: true,
   ...overrides
 });
+
+// Test utilities with test ID selectors
+export const testUtils = {
+  // Get element by test ID
+  getByTestId: (testId: string) => screen.getByTestId(testId),
+  queryByTestId: (testId: string) => screen.queryByTestId(testId),
+  
+  // Get multiple elements by test ID pattern
+  getAllByTestIdPattern: (pattern: RegExp) => 
+    screen.getAllByTestId(pattern),
+  
+  // Wait for element by test ID
+  waitForTestId: (testId: string, options?: any) =>
+    screen.findByTestId(testId, options),
+  
+  // Custom selectors
+  selectors: {
+    postCard: (index?: number) => 
+      index !== undefined 
+        ? `post-list__item-${index}` 
+        : 'post-card',
+    
+    formField: (form: string, field: string) => 
+      `${form}__${field}-input`,
+    
+    button: (component: string, action: string) =>
+      `${component}__${action}-button`,
+  },
+};
 
 // Type-safe test utilities
 const renderWithProviders = (
@@ -649,7 +867,7 @@ const renderWithProviders = (
   return render(ui, { wrapper: AllTheProviders, ...options });
 };
 
-// Test with proper types
+// Test examples with test IDs
 describe('PostCard', () => {
   it('should render post title and content', () => {
     const mockPost = createMockPost({
@@ -659,8 +877,73 @@ describe('PostCard', () => {
     
     renderWithProviders(<PostCard post={mockPost} />);
     
-    expect(screen.getByText('Test Post')).toBeInTheDocument();
-    expect(screen.getByText('Test content')).toBeInTheDocument();
+    expect(testUtils.getByTestId(testIds.post.title))
+      .toHaveTextContent('Test Post');
+    expect(testUtils.getByTestId(testIds.post.excerpt))
+      .toHaveTextContent('Test content');
+  });
+  
+  it('should handle like button click', async () => {
+    const mockPost = createMockPost();
+    const onLike = jest.fn();
+    
+    renderWithProviders(<PostCard post={mockPost} onLike={onLike} />);
+    
+    const likeButton = testUtils.getByTestId(testIds.post.likeButton);
+    await userEvent.click(likeButton);
+    
+    expect(onLike).toHaveBeenCalledWith(mockPost.id);
+  });
+  
+  it('should show draft badge for draft posts', () => {
+    const draftPost = createMockPost({ status: 'draft' });
+    
+    renderWithProviders(<PostCard post={draftPost} />);
+    
+    expect(testUtils.getByTestId('post-card__status-badge--draft'))
+      .toBeInTheDocument();
+  });
+});
+
+describe('PostList', () => {
+  it('should render multiple posts with indexed test IDs', () => {
+    const posts = [
+      createMockPost({ id: '1', title: 'Post 1' }),
+      createMockPost({ id: '2', title: 'Post 2' }),
+    ];
+    
+    renderWithProviders(<PostList posts={posts} />);
+    
+    expect(testUtils.getByTestId('post-list__item-0')).toBeInTheDocument();
+    expect(testUtils.getByTestId('post-list__item-1')).toBeInTheDocument();
+  });
+  
+  it('should show empty state when no posts', () => {
+    renderWithProviders(<PostList posts={[]} />);
+    
+    expect(testUtils.getByTestId('post-list__empty-state'))
+      .toHaveTextContent('No posts found');
+  });
+});
+
+describe('LoginForm', () => {
+  it('should handle form submission', async () => {
+    const onSubmit = jest.fn();
+    
+    renderWithProviders(<LoginForm onSubmit={onSubmit} />);
+    
+    const emailInput = testUtils.getByTestId(testIds.forms.login.emailInput);
+    const passwordInput = testUtils.getByTestId(testIds.forms.login.passwordInput);
+    const submitButton = testUtils.getByTestId(testIds.forms.login.submitButton);
+    
+    await userEvent.type(emailInput, 'test@example.com');
+    await userEvent.type(passwordInput, 'password123');
+    await userEvent.click(submitButton);
+    
+    expect(onSubmit).toHaveBeenCalledWith({
+      email: 'test@example.com',
+      password: 'password123'
+    });
   });
 });
 ```

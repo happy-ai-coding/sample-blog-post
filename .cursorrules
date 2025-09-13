@@ -40,11 +40,29 @@ This project follows comprehensive development standards. For detailed informati
 - **API Security**: Authentication, rate limiting, input validation, audit logging
 - **Database Standards**: Audit fields on ALL models, soft deletes, proper indexing
 - **Code Quality**: TypeScript strict mode, error boundaries, performance optimization
+- **Testing Standards**: Add `data-test-id` to all interactive elements for UI testing
 
 ### Essential Templates
 See detailed templates and examples in:
-- **[TypeScript Standards](./cursor-rules/typescript-standards.md)** - Component structure, naming conventions
+- **[TypeScript Standards](./cursor-rules/typescript-standards.md)** - Component structure, naming conventions, test ID patterns
 - **[API Conventions](./cursor-rules/api-conventions.md)** - API route templates, validation patterns
+
+### Test ID Convention
+Use consistent `data-test-id` naming: `[component-name]__[element-name]--[variant]`
+
+```typescript
+// Examples
+<article data-test-id="post-card">
+  <h2 data-test-id="post-card__title">{title}</h2>
+  <button data-test-id="post-card__like-button">Like</button>
+  <span data-test-id="post-card__status-badge--draft">Draft</span>
+</article>
+
+<form data-test-id="login-form">
+  <input data-test-id="login-form__email-input" />
+  <button data-test-id="login-form__submit-button">Sign In</button>
+</form>
+```
 
 ---
 
